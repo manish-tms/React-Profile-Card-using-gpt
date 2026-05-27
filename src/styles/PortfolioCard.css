@@ -1,0 +1,100 @@
+/* PortfolioCard.css */
+.card {
+  width: 350px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background-color: var(--bg);
+  color: var(--text);
+  transition: all 0.3s ease;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.card.light {
+  --bg: #ffffff;
+  --text: #333333;
+}
+
+.card.dark {
+  --bg: #1e1e1e;
+  --text: #f5f5f5;
+}
+
+.profile-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.skill-badge {
+  background-color: #e0e0e0;
+  color: #333;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.like-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.like-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.like-button:hover {
+  background-color: #0056b3;
+}
+
+/* PortfolioCard.css additions */
+
+/* Fade animation for theme switch */
+.card {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Profile image fade when cycling */
+.profile-img {
+  transition: opacity 0.4s ease;
+}
+
+.profile-img.fade-out {
+  opacity: 0;
+}
+
+.profile-img.fade-in {
+  opacity: 1;
+}
+
+/* Like button pulse animation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.like-button:active {
+  animation: pulse 0.3s ease;
+}
